@@ -1,0 +1,405 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rats </title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 50% 0%, #15151f 0%, transparent 40%),
+                #050507;
+            color: #d8d8df;
+            font-family: "Courier New", monospace;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(255,255,255,0.02) 0px,
+                rgba(255,255,255,0.02) 1px,
+                transparent 2px,
+                transparent 4px
+            );
+            z-index: 10;
+        }
+
+        header {
+            text-align: center;
+            padding: 70px 20px 45px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .status {
+            display: inline-block;
+            color: #39a96b;
+            border: 1px solid #286f4a;
+            padding: 8px 16px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 18px rgba(57,169,107,0.12);
+            animation: pulse 2s infinite;
+        }
+
+        h1 {
+            font-size: clamp(42px, 8vw, 90px);
+            letter-spacing: 10px;
+            color: #f1f1f5;
+            text-shadow:
+                0 0 10px rgba(255,255,255,0.25),
+                0 0 35px rgba(255,255,255,0.08);
+        }
+
+        .subtitle {
+            margin-top: 18px;
+            color: #777783;
+            font-size: 13px;
+            letter-spacing: 4px;
+        }
+
+        .cards {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            position: relative;
+            padding: 30px;
+            min-height: 390px;
+            display: flex;
+            flex-direction: column;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(18,18,24,0.98),
+                    rgba(7,7,10,0.99)
+                );
+
+            border: 1px solid var(--border);
+            transition: 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--color);
+            box-shadow: 0 0 15px var(--color);
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            right: -50px;
+            bottom: -50px;
+            border: 1px solid var(--glow);
+            transform: rotate(45deg);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--color);
+            box-shadow:
+                0 15px 40px rgba(0,0,0,0.55),
+                0 0 30px var(--shadow);
+        }
+
+        /* =========================
+           SHEETRAT — ЗЕЛЁНЫЙ
+           ========================= */
+
+        .sheet {
+            --color: #39a96b;
+            --border: #245c41;
+            --glow: rgba(57,169,107,0.18);
+            --shadow: rgba(57,169,107,0.14);
+        }
+
+        .sheet .card-number {
+            color: #39a96b;
+        }
+
+        .sheet .download {
+            background: #267a4d;
+            color: #eafff1;
+        }
+
+        .sheet .download:hover {
+            background: #39a96b;
+            color: #041008;
+            box-shadow:
+                0 0 10px #39a96b,
+                0 0 30px rgba(57,169,107,0.35);
+        }
+
+
+        /* =========================
+           LIBERIUMRAT — КРАСНЫЙ
+           ========================= */
+
+        .liberium {
+            --color: #d84a4a;
+            --border: #6e2929;
+            --glow: rgba(216,74,74,0.18);
+            --shadow: rgba(216,74,74,0.14);
+        }
+
+        .liberium .card-number {
+            color: #d84a4a;
+        }
+
+        .liberium .download {
+            background: #9e3030;
+            color: #fff1f1;
+        }
+
+        .liberium .download:hover {
+            background: #d84a4a;
+            color: #170303;
+            box-shadow:
+                0 0 10px #d84a4a,
+                0 0 30px rgba(216,74,74,0.4);
+        }
+
+
+        /* =========================
+           WEBRAT — ФИОЛЕТОВЫЙ
+           ========================= */
+
+        .web {
+            --color: #9b5de5;
+            --border: #56347e;
+            --glow: rgba(155,93,229,0.18);
+            --shadow: rgba(155,93,229,0.15);
+        }
+
+        .web .card-number {
+            color: #9b5de5;
+        }
+
+        .web .download {
+            background: #7040a8;
+            color: #f8efff;
+        }
+
+        .web .download:hover {
+            background: #9b5de5;
+            color: #100519;
+            box-shadow:
+                0 0 10px #9b5de5,
+                0 0 30px rgba(155,93,229,0.45);
+        }
+
+
+        /* =========================
+           ОБЩИЕ СТИЛИ КАРТОЧЕК
+           ========================= */
+
+        h2 {
+            font-size: 30px;
+            color: #eeeeF3;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .version {
+            color: #686873;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .description {
+            color: #92929d;
+            line-height: 1.8;
+            font-size: 14px;
+            white-space: pre-line;
+            flex: 1;
+        }
+
+        .download {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            padding: 15px 12px;
+            margin-top: 30px;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: 0.25s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .download:hover {
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px 45px;
+            color: #555560;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.55;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .cards {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+
+            header {
+                padding-top: 45px;
+            }
+
+            h1 {
+                letter-spacing: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="status">● Rats // By [tg] @KsanderXw</div>
+
+    <h1>Rats</h1>
+
+    <div class="subtitle">
+        Бесплатные ратки от Ksander
+    </div>
+</header>
+
+
+<main class="cards">
+
+    <!-- SHEETRAT -->
+
+    <section class="card sheet">
+        <div class="card-number">01 // MODULE</div>
+
+        <h2>SheetRAT</h2>
+
+        <div class="version">
+            VERSION 2.5
+        </div>
+
+        <div class="description">
+            мощная ратка для ратинга
+            все функ работ ратка мощ
+            есть рсе защита как и в либке
+        </div>
+
+        <a
+            class="download"
+            href="https://drive.google.com/file/d/1s6YxH0uHDQe7RXUgBpe-Rg8J2aCm5GFH/view?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            [ НАЧАТЬ ЗАГРУЗКУ ]
+        </a>
+    </section>
+
+
+    <!-- LIBERIUMRAT -->
+
+    <section class="card liberium">
+        <div class="card-number">02 // MODULE</div>
+
+        <h2>LiberiumRAT</h2>
+
+        <div class="version">
+            VERSION 1.8
+        </div>
+
+        <div class="description">
+            мощная ратка 
+            многофункциональная ратка
+            жесткая для фарма юзеров
+        </div>
+
+        <a
+            class="download"
+            href="https://drive.google.com/file/d/1yBDl_76-6sGt33kYvrhQZKI2JFLoy7PT/view?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            [ НАЧАТЬ ЗАГРУЗКУ ]
+        </a>
+    </section>
+
+
+    <!-- WEBRAT -->
+
+    <section class="card web">
+        <div class="card-number">03 // MODULE</div>
+
+        <h2>WebRAT</h2>
+
+        <div class="version">
+            VERSION 3.1.2
+        </div>
+
+        <div class="description">
+            webrat ратка в вебе имба
+            ратник был крякнутый By Ksander
+            сайт webrat.org
+        </div>
+
+        <a
+            class="download"
+            href="https://drive.google.com/file/d/11tLnI6ECcyiizjLQez92XD6U1DU0no2f/view?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            [ НАЧАТЬ ЗАГРУЗКУ ]
+        </a>
+    </section>
+
+</main>
+
+
+<footer>
+    OP Rats // website By [tg] KsanderXw
+</footer>
+
+</body>
+
